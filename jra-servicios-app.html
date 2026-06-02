@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#27500A">
+<title>JRA Servicios ♻</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.2.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --green-50: #EAF3DE; --green-100: #C0DD97; --green-200: #97C459;
+    --green-400: #639922; --green-600: #3B6D11; --green-800: #27500A; --green-900: #173404;
+    --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-400: #1D9E75; --teal-600: #0F6E56; --teal-800: #085041;
+    --amber-50: #FAEEDA; --amber-100: #FAC775; --amber-400: #BA7517; --amber-800: #633806;
+    --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-400: #888780; --gray-800: #444441;
+    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-400: #378ADD; --blue-800: #0C447C;
+    --coral-50: #FAECE7; --coral-400: #D85A30; --coral-800: #712B13;
+    --bg: #f4f6f0;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --text-hint: #999;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  html, body {
+    height: 100%; overflow: hidden;
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+  }
+
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--green-800);
+    padding: 14px 18px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+    position: relative; z-index: 5;
+  }
+  .topbar-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+    color: var(--green-50);
+    letter-spacing: -0.5px; line-height: 1;
+  }
+  .topbar-logo span { color: var(--green-200); }
+  .topbar-tagline { font-size: 10px; color: var(--green-100); margin-top: 2px; }
+  .topbar-icon { color: var(--green-100); font-size: 22px; cursor: pointer; background: none; border: none; padding: 4px; }
+
+  /* ── SCROLL AREA ── */
+  .scroll-area {
+    flex: 1; overflow-y: auto; overflow-x: hidden;
+    padding-bottom: 70px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .screen-header {
+    background: var(--green-800);
+    padding: 10px 18px 16px;
+    color: var(--green-50);
+  }
+  .screen-header h2 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+  .screen-header p { font-size: 11px; color: var(--green-100); margin-top: 3px; }
+
+  /* ── STAT BAR ── */
+  .hero-stats {
+    background: var(--green-600);
+    padding: 16px 18px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+  }
+  .stat-box { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--green-50); line-height: 1; }
+  .stat-label { font-size: 10px; color: var(--green-100); margin-top: 2px; }
+
+  /* ── QUICK ACTIONS ── */
+  .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 0; }
+  .action-btn {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 12px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    cursor: pointer; transition: background 0.15s; text-align: left;
+  }
+  .action-btn:active { background: var(--green-50); }
+  .action-btn i { font-size: 24px; color: var(--green-600); }
+  .action-btn .btn-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .action-btn small { font-size: 11px; color: var(--text-muted); }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    margin: 10px 14px 0;
+  }
+  .card-title {
+    font-size: 12px; font-weight: 600;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  /* ── LIST ITEMS ── */
+  .list-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .list-item:last-child { border-bottom: none; padding-bottom: 2px; }
+
+  .time-badge {
+    background: var(--green-50);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    text-align: center; min-width: 58px; flex-shrink: 0;
+  }
+  .time-badge span { font-size: 14px; font-weight: 700; color: var(--green-800); display: block; line-height: 1; }
+  .time-badge small { font-size: 10px; color: var(--green-600); }
+
+  .item-info { flex: 1; min-width: 0; }
+  .item-name { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .pill {
+    background: var(--green-50); color: var(--green-800);
+    border-radius: 100px; padding: 3px 10px;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+  }
+
+  /* ── RANK ── */
+  .rank-num { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; width: 22px; text-align: center; flex-shrink: 0; }
+  .rank-num.gold { color: #B8860B; }
+  .rank-num.silver { color: #888780; }
+  .rank-num.bronze { color: #8B4513; }
+  .rank-num.gray { color: var(--text-hint); }
+
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--green-50);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--green-800);
+    flex-shrink: 0;
+  }
+  .avatar.teal { background: var(--teal-50); color: var(--teal-800); }
+
+  /* ── ICON BUTTON ── */
+  .icon-btn {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px; cursor: pointer;
+    color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: color 0.15s;
+  }
+  .icon-btn:active { color: var(--green-600); background: var(--green-50); }
+  .icon-btn i { font-size: 16px; }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; display: block; }
+  .form-input {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-family: inherit;
+    background: var(--surface); color: var(--text);
+    outline: none; transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+  .form-input:focus { border-color: var(--green-400); }
+  select.form-input { cursor: pointer; }
+
+  .btn-primary {
+    width: 100%; padding: 13px;
+    background: var(--green-600); color: #fff;
+    border: none; border-radius: var(--radius-md);
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: background 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-primary:active { background: var(--green-800); }
+
+  .btn-secondary {
+    width: 100%; padding: 12px;
+    background: var(--surface); color: var(--green-600);
+    border: 1px solid var(--green-400);
+    border-radius: var(--radius-md);
+    font-size: 14px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: background 0.15s; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:active { background: var(--green-50); }
+
+  /* ── MAP ── */
+  .map-placeholder {
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    border-radius: var(--radius-lg);
+    margin: 10px 14px 0;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .map-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .map-app-btn {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 6px;
+    cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; color: var(--text);
+    transition: background 0.15s;
+  }
+  .map-app-btn:active { background: var(--green-50); }
+  .map-app-btn i { font-size: 22px; color: var(--green-600); }
+
+  /* ── POINTS CARD ── */
+  .points-card {
+    background: var(--green-800);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin: 10px 14px 0;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .points-big { font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 800; color: var(--green-50); line-height: 1; }
+  .points-sub { font-size: 12px; color: var(--green-100); }
+  .points-info { flex: 1; }
+  .progress-track { background: var(--green-600); border-radius: 100px; height: 6px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; background: var(--green-200); border-radius: 100px; transition: width 0.6s ease; }
+  .progress-text { font-size: 11px; color: var(--green-100); margin-top: 3px; }
+  .level-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--amber-50); color: var(--amber-800);
+    border-radius: 100px; padding: 3px 10px;
+    font-size: 11px; font-weight: 700; margin-top: 4px;
+  }
+  .level-badge i { font-size: 13px; color: var(--amber-400); }
+
+  /* ── BADGES ── */
+  .badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .badge {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 10px 4px;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+  }
+  .badge.earned { background: var(--green-50); border-color: var(--green-100); }
+  .badge i { font-size: 24px; color: var(--gray-400); }
+  .badge.earned i { color: var(--green-600); }
+  .badge span { font-size: 10px; color: var(--text-muted); text-align: center; line-height: 1.3; }
+  .badge.earned span { color: var(--green-800); font-weight: 500; }
+
+  /* ── HOW TO EARN ── */
+  .earn-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 0.5px solid var(--border); }
+  .earn-row:last-child { border-bottom: none; }
+  .earn-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--green-50); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .earn-icon i { font-size: 16px; color: var(--green-600); }
+  .earn-pts { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--green-600); white-space: nowrap; }
+
+  /* ── ABOUT ── */
+  .about-hero {
+    background: var(--green-800);
+    padding: 28px 18px 24px;
+    text-align: center;
+  }
+  .about-logo { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; color: var(--green-50); }
+  .about-logo span { color: var(--green-200); }
+  .about-tag { font-size: 12px; color: var(--green-100); margin-top: 8px; font-style: italic; line-height: 1.5; }
+
+  .contact-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer; transition: background 0.1s;
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row:active { background: var(--green-50); margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  .contact-icon { width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--green-50); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-icon i { font-size: 18px; color: var(--green-600); }
+  .contact-label { font-size: 11px; color: var(--text-muted); }
+  .contact-value { font-size: 13px; font-weight: 600; color: var(--text); }
+
+  .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .impact-box { text-align: center; padding: 14px; background: var(--green-50); border-radius: var(--radius-md); }
+  .impact-num { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--green-800); }
+  .impact-label { font-size: 11px; color: var(--green-600); margin-top: 3px; }
+
+  /* ── BOTTOM NAV ── */
+  .nav {
+    background: var(--surface);
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    position: fixed; bottom: 0;
+    width: 100%; max-width: 430px;
+    z-index: 20;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    padding: 10px 0 8px; cursor: pointer;
+    font-size: 10px; font-weight: 500; color: var(--text-hint);
+    border: none; background: none; font-family: inherit;
+    transition: color 0.15s;
+  }
+  .nav-item i { font-size: 22px; margin-bottom: 2px; }
+  .nav-item.active { color: var(--green-600); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+    background: rgba(39,80,10,0.95); color: var(--green-50);
+    padding: 10px 20px; border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 100;
+    white-space: nowrap;
+    max-width: 80vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 50;
+    align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 20px 18px 32px;
+    width: 100%; max-width: 430px;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 16px; }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 16px; }
+
+  /* ── SECTION SPACER ── */
+  .spacer { height: 10px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-logo">JRA<span>♻</span></div>
+      <div class="topbar-tagline">Tu aliado en el cuidado del medio ambiente</div>
+    </div>
+    <button class="topbar-icon" onclick="showToast('Sin notificaciones nuevas')" aria-label="Notificaciones">
+      <i class="ti ti-bell"></i>
+    </button>
+  </div>
+
+  <!-- SCROLL AREA -->
+  <div class="scroll-area" id="scrollArea">
+
+    <!-- ══ HOME ══ -->
+    <div class="screen active" id="screen-home">
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-num" id="home-litros">847</div><div class="stat-label">Litros hoy</div></div>
+        <div class="stat-box"><div class="stat-num" id="home-recojos">12</div><div class="stat-label">Recojos</div></div>
+        <div class="stat-box"><div class="stat-num">38</div><div class="stat-label">Locales activos</div></div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="action-btn" onclick="showScreen('schedule')">
+          <i class="ti ti-calendar-plus"></i>
+          <span class="btn-title">Agendar recojo</span>
+          <small>Nuevo punto de recojo</small>
+        </button>
+        <button class="action-btn" onclick="showScreen('register')">
+          <i class="ti ti-building-store"></i>
+          <span class="btn-title">Registrar local</span>
+          <small>Sumar al programa</small>
+        </button>
+        <button class="action-btn" onclick="showScreen('map')">
+          <i class="ti ti-map-pin"></i>
+          <span class="btn-title">Ver mapa</span>
+          <small>Todos los puntos</small>
+        </button>
+        <button class="action-btn" onclick="showScreen('ranking')">
+          <i class="ti ti-trophy"></i>
+          <span class="btn-title">Ranking</span>
+          <small>Top recicladores</small>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="ti ti-clock" style="vertical-align:-2px;margin-right:4px"></i>Próximos recojos hoy</div>
+        <div class="list-item">
+          <div class="time-badge"><span>09:00</span><small>AM</small></div>
+          <div class="item-info">
+            <div class="item-name">Rest. El Mirador</div>
+            <div class="item-sub">Av. Ejército 234, Yanahuara</div>
+          </div>
+          <div class="pill">~30L</div>
+        </div>
+        <div class="list-item">
+          <div class="time-badge"><span>11:30</span><small>AM</small></div>
+          <div class="item-info">
+            <div class="item-name">Pollería Don Pepe</div>
+            <div class="item-sub">Jr. Mercaderes 89, Centro</div>
+          </div>
+          <div class="pill">~55L</div>
+        </div>
+        <div class="list-item">
+          <div class="time-badge"><span>02:00</span><small>PM</small></div>
+          <div class="item-info">
+            <div class="item-name">Cevichería Sol</div>
+            <div class="item-sub">Urb. La Encalada, Cayma</div>
+          </div>
+          <div class="pill">~40L</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="ti ti-star" style="vertical-align:-2px;margin-right:4px"></i>Top 3 esta semana</div>
+        <div class="list-item">
+          <div class="rank-num gold">1</div>
+          <div class="avatar">RM</div>
+          <div class="item-info">
+            <div class="item-name">Rest. El Mirador</div>
+            <div class="item-sub">🛡 Guardián Verde</div>
+          </div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">320 L</b>
+        </div>
+        <div class="list-item">
+          <div class="rank-num silver">2</div>
+          <div class="avatar">DP</div>
+          <div class="item-info">
+            <div class="item-name">Pollería Don Pepe</div>
+            <div class="item-sub">🌿 Eco Activo</div>
+          </div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">210 L</b>
+        </div>
+        <div class="list-item">
+          <div class="rank-num bronze">3</div>
+          <div class="avatar">CS</div>
+          <div class="item-info">
+            <div class="item-name">Cevichería Sol</div>
+            <div class="item-sub">🌱 Eco Activo</div>
+          </div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">145 L</b>
+        </div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- ══ SCHEDULE ══ -->
+    <div class="screen" id="screen-schedule">
+      <div class="screen-header">
+        <h2>Agendar recojo</h2>
+        <p>Registra cuándo y cuánto recogerás</p>
+      </div>
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">Local</label>
+          <select class="form-input" id="sched-local">
+            <option value="">Seleccionar local...</option>
+            <option>Rest. El Mirador – Yanahuara</option>
+            <option>Pollería Don Pepe – Centro</option>
+            <option>Cevichería Sol – Cayma</option>
+            <option>Hotel La Posada – Cercado</option>
+            <option>Pan Arequipa – Cercado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fecha</label>
+          <input type="date" class="form-input" id="sched-fecha">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora de recojo</label>
+          <input type="time" class="form-input" id="sched-hora">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Litros estimados</label>
+          <input type="number" class="form-input" id="sched-est" placeholder="Ej: 40" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Litros reales recogidos (al finalizar)</label>
+          <input type="number" class="form-input" id="sched-real" placeholder="Completar tras el recojo" min="0">
+        </div>
+        <button class="btn-primary" onclick="agendarRecojo()">
+          <i class="ti ti-calendar-check"></i> Confirmar agendamiento
+        </button>
+        <button class="btn-secondary" onclick="showScreen('map')">
+          <i class="ti ti-map-pin"></i> Ver puntos en mapa
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recojos programados</div>
+        <div id="recojos-list">
+          <div class="list-item">
+            <div class="time-badge"><span>09:00</span><small>Lun</small></div>
+            <div class="item-info">
+              <div class="item-name">Rest. El Mirador</div>
+              <div class="item-sub">Litros reales: 34 L · ✅ Completado</div>
+            </div>
+            <button class="icon-btn" onclick="abrirMapa(-16.3893,-71.5545)" title="Ver en mapa"><i class="ti ti-navigation"></i></button>
+          </div>
+          <div class="list-item">
+            <div class="time-badge"><span>11:30</span><small>Lun</small></div>
+            <div class="item-info">
+              <div class="item-name">Pollería Don Pepe</div>
+              <div class="item-sub">Estimado: ~55 L · 🕐 Pendiente</div>
+            </div>
+            <button class="icon-btn" onclick="abrirMapa(-16.4090,-71.5375)" title="Ver en mapa"><i class="ti ti-navigation"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- ══ MAP ══ -->
+    <div class="screen" id="screen-map">
+      <div class="screen-header">
+        <h2>Mapa de puntos</h2>
+        <p>Navega hacia cada local de recolección</p>
+      </div>
+
+      <div class="map-placeholder">
+        <i class="ti ti-map-2" style="font-size:52px;color:var(--green-400)"></i>
+        <p style="font-size:14px;color:var(--green-800);font-weight:600;margin-top:8px">38 puntos activos en Arequipa</p>
+        <p style="font-size:12px;color:var(--green-600);margin-top:4px">Abre la ruta en tu app favorita</p>
+        <div class="map-grid">
+          <button class="map-app-btn" onclick="abrirApp('waze')">
+            <i class="ti ti-navigation"></i>Waze
+          </button>
+          <button class="map-app-btn" onclick="abrirApp('gmaps')">
+            <i class="ti ti-map"></i>Google Maps
+          </button>
+          <button class="map-app-btn" onclick="abrirApp('maps')">
+            <i class="ti ti-location"></i>Maps
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Todos los puntos</div>
+        <div id="puntos-list"></div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- ══ REGISTER ══ -->
+    <div class="screen" id="screen-register">
+      <div class="screen-header">
+        <h2>Registrar local</h2>
+        <p>Súmate al programa de reciclaje JRA</p>
+      </div>
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">Nombre del local</label>
+          <input type="text" class="form-input" id="reg-nombre" placeholder="Ej: Restaurante El Sol">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipo de negocio</label>
+          <select class="form-input" id="reg-tipo">
+            <option value="">Seleccionar...</option>
+            <option>Restaurante</option>
+            <option>Pollería</option>
+            <option>Cevichería</option>
+            <option>Hotel / Hospedaje</option>
+            <option>Panadería</option>
+            <option>Cafetería</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Dirección completa</label>
+          <input type="text" class="form-input" id="reg-dir" placeholder="Calle, número, distrito">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teléfono de contacto</label>
+          <input type="tel" class="form-input" id="reg-tel" placeholder="+51 9xx xxx xxx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nombre del responsable</label>
+          <input type="text" class="form-input" id="reg-resp" placeholder="Nombre y apellido">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Frecuencia de recojo estimada</label>
+          <select class="form-input" id="reg-freq">
+            <option>Semanal</option>
+            <option>Quincenal</option>
+            <option>Mensual</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Litros aproximados por recojo</label>
+          <input type="number" class="form-input" id="reg-litros" placeholder="Ej: 30" min="0">
+        </div>
+        <button class="btn-primary" onclick="registrarLocal()">
+          <i class="ti ti-circle-check"></i> Registrar local
+        </button>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- ══ RANKING ══ -->
+    <div class="screen" id="screen-ranking">
+      <div class="screen-header">
+        <h2>Ranking & Puntos</h2>
+        <p>Locales que más cuidan el medio ambiente</p>
+      </div>
+
+      <div class="points-card">
+        <div>
+          <div class="points-big">320</div>
+          <div class="points-sub">puntos</div>
+          <div class="level-badge"><i class="ti ti-leaf"></i> Guardián Verde</div>
+        </div>
+        <div class="points-info">
+          <div style="font-size:13px;color:var(--green-50);font-weight:600">Rest. El Mirador</div>
+          <div style="font-size:11px;color:var(--green-100);margin-top:2px">320 litros acumulados</div>
+          <div class="progress-track"><div class="progress-fill" style="width:64%"></div></div>
+          <div class="progress-text">320 / 500 pts → Eco Campeón</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="ti ti-medal" style="vertical-align:-2px;margin-right:4px"></i>Insignias</div>
+        <div class="badge-grid">
+          <div class="badge earned"><i class="ti ti-seedling"></i><span>Novato Verde</span></div>
+          <div class="badge earned"><i class="ti ti-leaf"></i><span>Eco Activo</span></div>
+          <div class="badge earned"><i class="ti ti-shield"></i><span>Guardián Verde</span></div>
+          <div class="badge"><i class="ti ti-trophy"></i><span>Eco Campeón</span></div>
+          <div class="badge"><i class="ti ti-star"></i><span>Embajador JRA</span></div>
+          <div class="badge"><i class="ti ti-crown"></i><span>Leyenda Verde</span></div>
+          <div class="badge"><i class="ti ti-droplet"></i><span>500 Litros</span></div>
+          <div class="badge"><i class="ti ti-flame"></i><span>Constante</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><i class="ti ti-trophy" style="vertical-align:-2px;margin-right:4px"></i>Ranking mensual</div>
+        <div class="list-item">
+          <div class="rank-num gold">1</div>
+          <div class="avatar">RM</div>
+          <div class="item-info"><div class="item-name">Rest. El Mirador</div><div class="item-sub">320 pts · 🛡 Guardián Verde</div></div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">320 L</b>
+        </div>
+        <div class="list-item">
+          <div class="rank-num silver">2</div>
+          <div class="avatar">DP</div>
+          <div class="item-info"><div class="item-name">Pollería Don Pepe</div><div class="item-sub">210 pts · 🌿 Eco Activo</div></div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">210 L</b>
+        </div>
+        <div class="list-item">
+          <div class="rank-num bronze">3</div>
+          <div class="avatar">CS</div>
+          <div class="item-info"><div class="item-name">Cevichería Sol</div><div class="item-sub">145 pts · 🌿 Eco Activo</div></div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">145 L</b>
+        </div>
+        <div class="list-item">
+          <div class="rank-num gray">4</div>
+          <div class="avatar">HP</div>
+          <div class="item-info"><div class="item-name">Hotel La Posada</div><div class="item-sub">98 pts · 🌱 Novato Verde</div></div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">98 L</b>
+        </div>
+        <div class="list-item">
+          <div class="rank-num gray">5</div>
+          <div class="avatar">PA</div>
+          <div class="item-info"><div class="item-name">Pan Arequipa</div><div class="item-sub">72 pts · 🌱 Novato Verde</div></div>
+          <b style="font-size:13px;color:var(--green-600);white-space:nowrap">72 L</b>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Cómo ganar puntos</div>
+        <div class="earn-row">
+          <div class="earn-icon"><i class="ti ti-droplet"></i></div>
+          <div style="flex:1;font-size:13px;color:var(--text-muted)">Por cada litro de aceite entregado</div>
+          <div class="earn-pts">+1 pt</div>
+        </div>
+        <div class="earn-row">
+          <div class="earn-icon"><i class="ti ti-clock-check"></i></div>
+          <div style="flex:1;font-size:13px;color:var(--text-muted)">Recojo puntual (dentro del horario)</div>
+          <div class="earn-pts">+10 pts</div>
+        </div>
+        <div class="earn-row">
+          <div class="earn-icon"><i class="ti ti-repeat"></i></div>
+          <div style="flex:1;font-size:13px;color:var(--text-muted)">3 recojos consecutivos</div>
+          <div class="earn-pts">+25 pts</div>
+        </div>
+        <div class="earn-row">
+          <div class="earn-icon"><i class="ti ti-medal"></i></div>
+          <div style="flex:1;font-size:13px;color:var(--text-muted)">Top 3 del mes</div>
+          <div class="earn-pts">Mención JRA</div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- ══ ABOUT ══ -->
+    <div class="screen" id="screen-about">
+      <div class="about-hero">
+        <div class="about-logo">JRA<span>♻</span> Servicios</div>
+        <div class="about-tag">"Tu aliado en el cuidado del medio ambiente"<br>Arequipa, Perú</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Quiénes somos</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.8">
+          JRA Servicios es un emprendimiento social arequipeño dedicado a la recolección y gestión responsable de aceite vegetal usado. Trabajamos junto a restaurantes, hoteles y negocios para dar una segunda vida al aceite y reducir la contaminación ambiental en nuestra ciudad.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Nuestro impacto</div>
+        <div class="impact-grid">
+          <div class="impact-box"><div class="impact-num">12,400</div><div class="impact-label">Litros recolectados</div></div>
+          <div class="impact-box"><div class="impact-num">38</div><div class="impact-label">Locales aliados</div></div>
+          <div class="impact-box"><div class="impact-num">2,480</div><div class="impact-label">Kg CO₂ evitados</div></div>
+          <div class="impact-box"><div class="impact-num">124</div><div class="impact-label">Recojos realizados</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Contáctanos</div>
+        <div class="contact-row" onclick="abrirEnlace('https://wa.me/51955000000')">
+          <div class="contact-icon"><i class="ti ti-brand-whatsapp"></i></div>
+          <div><div class="contact-label">WhatsApp</div><div class="contact-value">+51 955 000 000</div></div>
+          <i class="ti ti-chevron-right" style="color:var(--text-hint);margin-left:auto"></i>
+        </div>
+        <div class="contact-row" onclick="abrirEnlace('mailto:contacto@jraservicios.pe')">
+          <div class="contact-icon"><i class="ti ti-mail"></i></div>
+          <div><div class="contact-label">Correo</div><div class="contact-value">contacto@jraservicios.pe</div></div>
+          <i class="ti ti-chevron-right" style="color:var(--text-hint);margin-left:auto"></i>
+        </div>
+        <div class="contact-row" onclick="abrirEnlace('https://instagram.com/jraservicios')">
+          <div class="contact-icon"><i class="ti ti-brand-instagram"></i></div>
+          <div><div class="contact-label">Instagram</div><div class="contact-value">@jraservicios</div></div>
+          <i class="ti ti-chevron-right" style="color:var(--text-hint);margin-left:auto"></i>
+        </div>
+        <div class="contact-row" onclick="abrirEnlace('https://facebook.com/jraservicios')">
+          <div class="contact-icon"><i class="ti ti-brand-facebook"></i></div>
+          <div><div class="contact-label">Facebook</div><div class="contact-value">JRA Servicios Arequipa</div></div>
+          <i class="ti ti-chevron-right" style="color:var(--text-hint);margin-left:auto"></i>
+        </div>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+  </div><!-- end scroll-area -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav">
+    <button class="nav-item active" id="nav-home" onclick="showScreen('home')">
+      <i class="ti ti-home"></i>Inicio
+    </button>
+    <button class="nav-item" id="nav-schedule" onclick="showScreen('schedule')">
+      <i class="ti ti-calendar"></i>Agenda
+    </button>
+    <button class="nav-item" id="nav-map" onclick="showScreen('map')">
+      <i class="ti ti-map"></i>Mapa
+    </button>
+    <button class="nav-item" id="nav-ranking" onclick="showScreen('ranking')">
+      <i class="ti ti-trophy"></i>Ranking
+    </button>
+    <button class="nav-item" id="nav-about" onclick="showScreen('about')">
+      <i class="ti ti-info-circle"></i>Nosotros
+    </button>
+  </nav>
+
+</div><!-- end .app -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const locales = [
+  { nombre: 'Rest. El Mirador', dir: 'Av. Ejército 234, Yanahuara', prox: 'Lun 09:00', lat: -16.3893, lng: -71.5545, ini: 'RM' },
+  { nombre: 'Pollería Don Pepe', dir: 'Jr. Mercaderes 89, Centro', prox: 'Lun 11:30', lat: -16.4090, lng: -71.5375, ini: 'DP' },
+  { nombre: 'Cevichería Sol', dir: 'Urb. La Encalada, Cayma', prox: 'Mar 10:00', lat: -16.3800, lng: -71.5590, ini: 'CS' },
+  { nombre: 'Hotel La Posada', dir: 'Cl. Santa Catalina 210, Cercado', prox: 'Mié 08:00', lat: -16.4005, lng: -71.5368, ini: 'HP' },
+  { nombre: 'Pan Arequipa', dir: 'Av. La Marina 456, Cercado', prox: 'Jue 07:30', lat: -16.4150, lng: -71.5300, ini: 'PA' },
+];
+
+// ── SCREENS ──
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  document.getElementById('scrollArea').scrollTop = 0;
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── MAP APPS ──
+function abrirApp(app) {
+  const lat = -16.4090, lng = -71.5375;
+  abrirMapa(lat, lng, app);
+}
+function abrirMapa(lat, lng, app) {
+  let url;
+  if (app === 'waze') url = `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
+  else if (app === 'maps') url = `https://maps.apple.com/?q=${lat},${lng}`;
+  else url = `https://maps.google.com/?q=${lat},${lng}`;
+  showToast('Abriendo navegación...');
+  window.open(url, '_blank');
+}
+
+// ── LINKS ──
+function abrirEnlace(url) {
+  window.open(url, '_blank');
+}
+
+// ── RENDER PUNTOS ──
+function renderPuntos() {
+  const list = document.getElementById('puntos-list');
+  list.innerHTML = locales.map(l => `
+    <div class="list-item">
+      <div class="avatar teal">${l.ini}</div>
+      <div class="item-info">
+        <div class="item-name">${l.nombre}</div>
+        <div class="item-sub">${l.dir}</div>
+        <div class="item-sub" style="color:var(--green-600)">Próx: ${l.prox}</div>
+      </div>
+      <button class="icon-btn" onclick="abrirMapa(${l.lat},${l.lng},'gmaps')" title="Navegar">
+        <i class="ti ti-navigation"></i>
+      </button>
+    </div>
+  `).join('');
+}
+renderPuntos();
+
+// ── AGENDAR RECOJO ──
+function agendarRecojo() {
+  const local = document.getElementById('sched-local').value;
+  const fecha = document.getElementById('sched-fecha').value;
+  const hora = document.getElementById('sched-hora').value;
+  const est = document.getElementById('sched-est').value;
+  if (!local || !fecha || !hora) {
+    showToast('⚠️ Completa local, fecha y hora');
+    return;
+  }
+  const list = document.getElementById('recojos-list');
+  const d = new Date(fecha + 'T' + hora);
+  const dias = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const h = hora.substring(0,5);
+  const dstr = dias[d.getDay()];
+  const item = document.createElement('div');
+  item.className = 'list-item';
+  item.innerHTML = `
+    <div class="time-badge"><span>${h}</span><small>${dstr}</small></div>
+    <div class="item-info">
+      <div class="item-name">${local.split('–')[0].trim()}</div>
+      <div class="item-sub">Estimado: ~${est || '?'} L · 🕐 Pendiente</div>
+    </div>
+    <button class="icon-btn" onclick="abrirApp('gmaps')" title="Ver en mapa"><i class="ti ti-navigation"></i></button>
+  `;
+  list.appendChild(item);
+  // reset
+  document.getElementById('sched-local').value = '';
+  document.getElementById('sched-fecha').value = '';
+  document.getElementById('sched-hora').value = '';
+  document.getElementById('sched-est').value = '';
+  document.getElementById('sched-real').value = '';
+  showToast('✅ ¡Recojo agendado! +10 pts al local');
+}
+
+// ── REGISTRAR LOCAL ──
+function registrarLocal() {
+  const nombre = document.getElementById('reg-nombre').value.trim();
+  const tipo = document.getElementById('reg-tipo').value;
+  const dir = document.getElementById('reg-dir').value.trim();
+  const tel = document.getElementById('reg-tel').value.trim();
+  if (!nombre || !tipo || !dir) {
+    showToast('⚠️ Completa nombre, tipo y dirección');
+    return;
+  }
+  const ini = nombre.split(' ').slice(0,2).map(w => w[0].toUpperCase()).join('');
+  locales.push({ nombre, dir, prox: 'Por coordinar', lat: -16.4090, lng: -71.5375, ini });
+  renderPuntos();
+  // add to schedule select
+  const sel = document.getElementById('sched-local');
+  const opt = document.createElement('option');
+  opt.textContent = `${nombre} – ${dir.split(',')[1] || dir}`;
+  sel.appendChild(opt);
+  // reset
+  ['reg-nombre','reg-tipo','reg-dir','reg-tel','reg-resp','reg-litros'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  showToast(`🎉 ¡${nombre} registrado! Bienvenido al programa`);
+}
+
+// ── SET TODAY AS DEFAULT DATE ──
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('sched-fecha').value = today;
+</script>
+</body>
+</html>
